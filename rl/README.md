@@ -5,24 +5,24 @@
 
 ## 快速开始
 
-在项目根目录 `D:\Bittle_robot` 执行。已验证可用的解释器是：
+建议使用 Python 3.11，在项目根目录执行。可先创建独立 Conda 环境：
+
+```powershell
+conda create -n bittle-rl python=3.11
+conda activate bittle-rl
+python -m pip install -r rl/requirements.txt
+python rl/view.py
+```
+
+如果使用之前已安装依赖的本机环境，可直接执行：
 
 ```powershell
 conda activate robo_selfrise
 python rl/view.py
 ```
 
-不加载策略时，零动作保持默认站姿。也可以直接用完整解释器路径：
-
-```powershell
-& E:/anaconda/envs/robo_selfrise/python.exe rl/view.py
-```
-
-**目前 `bittle-rl` 环境没有训练依赖，系统默认 Python 也没有。** 新建环境时可安装：
-
-```powershell
-python -m pip install -r rl/requirements.txt
-```
+不加载策略时，零动作保持默认站姿。项目路径和 Conda 环境名可以自行选择。
+源模型通过相对路径引用 `assets/meshes/`，新建训练环境不依赖官方下载目录。
 
 已验证版本：Python 3.11、MuJoCo 3.17.0、Gymnasium 1.4.0、SB3 2.9.2、CPU PyTorch 2.15.0。
 
@@ -70,10 +70,10 @@ python rl/train.py --resume rl/runs/你的运行目录/policy.zip --total-timest
 PPO 的 `n_steps`、batch size 等超参数沿用存档；随机数生成器和回合状态不会逐位续接。
 策略和价值网络、优化器状态会恢复。按 Ctrl+C 会保存当前 `policy.zip` 并关闭环境。
 
-## 修改内容
+## 代码与模型
 
 原始 ROS MJCF 的底座固定在世界坐标，没有地面、IMU、足部定义和关节限位。
-旧环境还在加载另一份 `bittle_8dof.xml`，八个关节名称、站姿、执行器顺序都不适用。
+训练入口会从该模型构建完整仿真场景；`bittle_8dof.xml` 是旧模型参考，不用于当前训练。
 
 - `build_training_model.py`：保留原始文件，在内存中生成浮动机身、地面、IMU、足端球形碰撞、腿部胶囊碰撞和机身碰撞盒。
 - `bittle_env.py`：映射真实关节名称，按执行器 ID 写入力矩；采用站姿偏移动作、子步 PD、限位/力矩裁剪和 50 Hz 控制。
@@ -82,9 +82,10 @@ PPO 的 `n_steps`、batch size 等超参数沿用存档；随机数生成器和�
 - `train.py`：可配置训练规模/物理参数、种子、并行环境；定期保存和评估，导出分项奖励及速度日志。
 - `policy_io.py`、`view.py`、`visualize.py`：使用每次训练保存的模型场景和配置进行回放与评估。
 
-原来的四个 Python 文件已备份到 `legacy_backup/`。旧 MJCF、原始 ROS MJCF 和原来的 zip 策略保留。
-旧 `bittle_8dof_ppo.zip`、`gait_test*.zip` 的动作含义不同，**不能用于当前环境，也不能直接续训**。
-新加载器会拒绝缺少训练配置的旧策略，避免因同为 33 维观测而误加载。
+仓库保留完整 ROS MJCF、URDF 和旧八自由度 MJCF，便于模型对照。
+当前 ROS 转换模型的 STL 位于 [assets/meshes](assets/meshes/)，来源及许可见 [assets/README.md](assets/README.md)。
+旧环境的策略动作含义不同，不能用于当前环境或直接续训。
+加载器会拒绝缺少训练配置的旧策略；仓库不附带训练策略、脚本备份或运行日志。
 
 ## 控制与观测
 
@@ -122,7 +123,8 @@ train_*.monitor.csv   各环境的回合奖励及长度
 ```
 
 可选 `--tensorboard` 写 TensorBoard 日志，需要额外安装 `tensorboard`。
-保存的场景使用绝对 mesh 路径；迁移到其他电脑时需重新生成或修正路径。
+源 MJCF 的 mesh 路径相对 `rl/`；生成并保存的 `scene.xml` 使用绝对 mesh 路径。
+迁移训练成果到其他电脑时，需修正快照中的路径并保留原物理参数。
 回放时保留 zip、`config.json` 和 `scene.xml` 的相对目录关系。
 
 不要只看回合奖励变大或能站满 10 秒。应检查：
@@ -154,4 +156,4 @@ python -m unittest discover -s rl -p 'test_*.py' -v
 九项检查覆盖 Gymnasium API、种子复现、10 秒站立、执行器映射、机体系速度、落脚奖励、
 跌倒/时限区别、随机动作稳定性、不兼容输入以及自定义物理参数的场景保存/恢复。
 本机还执行了短程 PPO 训练、检查点保存/恢复、多进程训练和离屏渲染。
-`runs/smoke_check` 等目录是流程验证产物，**不是已经学会直行的策略**。
+训练结果仅存放在各自运行生成的 `rl/runs/` 中，不随 Git 仓库发布。

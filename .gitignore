@@ -22,8 +22,8 @@ Thumbs.db
 /rl/bittle_8dof_ppo.zip
 /rl/gait_test*.zip
 
-# Empty scratch macro
-/freecad/1.FCMacro
+# Discarded mechanical assembly experiments
+/freecad/
 
 # Required meshes and licenses are copied into rl/assets/.
 # Leave the downloaded upstream checkout and any partial Git backup local.
@@ -31,8 +31,8 @@ Thumbs.db
 /official_ros_model.git-backup/
 
 # The downloaded Petoi asset collection includes other robots, videos, GIFs
-# and unused accessories. Keep the seven meshes referenced by our old model
-# or FreeCAD macro, plus the original asset README.
+# and unused accessories. Keep the legacy meshes already in this repository,
+# plus the original asset README. See docs/REPOSITORY_CONTENTS.md.
 /NonCodeFiles-master/*
 !/NonCodeFiles-master/stl/
 /NonCodeFiles-master/stl/*
@@ -51,4 +51,4 @@ Thumbs.db
 /NonCodeFiles-master/stl/Bittle & BittleX/BittleCover/*
 !/NonCodeFiles-master/stl/Bittle & BittleX/BittleCover/Bittle_Cover.stl
 
-# The PCB schematic PDF, design images and root 3MF are intentionally retained.
+# The PCB schematic PDF, rl/model_preview.png and root 3MF are retained.

@@ -3,11 +3,10 @@
 ## ROS Bittle 模型
 
 - 上游：[PetoiCamp/ros_opencat](https://github.com/PetoiCamp/ros_opencat)
-- 上游下载目录：`official_ros_model/`（不上传）
 - 仓库实际发布资源：`rl/assets/meshes/`
-- 检查时本地上游提交：`85962928970ee47f38d53cad56f8e304863a87f5`
+- 提取资源时记录的上游提交：`85962928970ee47f38d53cad56f8e304863a87f5`
 - 主要资源：`petoi_ROS_model_docs/bittle_ros/bittle_description/`
-- 随资源保存的许可文件：`rl/assets/LICENSE.ros_opencat`、`rl/assets/LICENSE.bittle_description`。
+- 随资源保存的许可：[LICENSE.ros_opencat](../rl/assets/LICENSE.ros_opencat)、[LICENSE.bittle_description](../rl/assets/LICENSE.bittle_description)。
   两者均为本地已有的 MIT 许可文本，保留各自的版权声明。
 
 `rl/bittle_from_ros.urdf`、`rl/bittle_from_ros.mjcf.xml` 及
@@ -23,12 +22,15 @@
 
 - 来源参考：[PetoiCamp/NonCodeFiles](https://github.com/PetoiCamp/NonCodeFiles)
 - 本地下载目录：`NonCodeFiles-master/`
-- 保留说明：`NonCodeFiles-master/stl/README.md`
-- 当前保留范围：旧八自由度 MJCF 和 FreeCAD 装配宏引用的七个 STL。
+- 保留说明：[上游资源 README](../NonCodeFiles-master/stl/README.md)
+- 当前保留范围：旧八自由度 MJCF 引用的六个 STL，以及肩部打印参考 `Bittle_SideShoulder.stl`。
+
+这些打印资源不用于当前 ROS 模型的 PPO 训练。旧模型文件仍作为回归测试输入保留，
+对应依赖与当前训练的 `rl/assets/meshes/` 分开存放。
 
 本地下载目录根部未发现适用于全部资源的统一 LICENSE 文件；不能据 ROS 目录中的 MIT
 许可推断这些打印资源也采用 MIT。若进一步分发或采用这些部件，应以各资源的原始发布说明为准。
 未将无关配件子目录的许可声明套用到本项目保留的 STL 上。
 
 `Pi_StandOffRegular.3mf` 与下载目录中的同名文件 SHA-256 不同，不能据文件名视为相同副本。
-目前把根目录版本作为可选机械参考保留；是否有设计修改以及其具体来源需要作者进一步记录。
+根目录版本作为支架打印参考保留；是否有设计修改以及其具体来源需要作者进一步记录。

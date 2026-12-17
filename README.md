@@ -1,10 +1,10 @@
 # Bittle 机器狗复刻与 MuJoCo 强化学习
 
-项目包含 Bittle 机器狗的 MuJoCo 模型、PPO 平地直行训练代码、机械设计参考和自绘 PCB 原理图。
+项目包含 Bittle 机器狗的 MuJoCo 模型、PPO 平地直行训练代码和自绘 PCB 原理图。
 
 - [训练、回放和评估说明](rl/README.md)
 - [PCB 原理图：SCH_Schematic1_2026-11-25.pdf](SCH_Schematic1_2026-11-25.pdf)
-- [仓库文件取舍与首次提交注意事项](docs/REPOSITORY_CONTENTS.md)
+- [目录结构与仓库维护说明](docs/REPOSITORY_CONTENTS.md)
 - [第三方模型来源](docs/THIRD_PARTY_ASSETS.md)
 
 ## 仿真训练
@@ -30,13 +30,24 @@ python rl/view.py rl/runs/你的运行目录/best/best_model.zip
 仓库默认不携带预训练策略；查看模型站姿可直接运行 `python rl/view.py`。
 发布预训练模型时，应同时提供策略、配置与可迁移的场景，详见仓库文件说明。
 
-## 硬件与机械参考
+## 目录结构
+
+```text
+rl/                         仿真模型、训练、回放、评估及测试
+  assets/                   官方模型提取的 STL、来源与许可
+docs/                       仓库维护与第三方资源说明
+NonCodeFiles-master/stl/     旧模型使用的打印资源及来源说明
+SCH_Schematic1_2026-11-25.pdf 自绘 PCB 原理图
+Pi_StandOffRegular.3mf       支架打印参考
+```
+
+训练模型预览见 [model_preview.png](rl/model_preview.png)。
+
+## 硬件资料
 
 `SCH_Schematic1_2026-11-25.pdf` 是本项目作者绘制的 PCB 原理图。
 PDF 用于查阅；当前项目根目录尚未包含可编辑的 PCB/原理图工程及生产文件。
 
-`freecad/bittle_mg90s_quick_assembly.FCMacro` 是机械对照装配宏。
-其中有本机绝对路径，以及指向仓库外 SG90 参考模型的路径，使用前需要调整。
-`Pi_StandOffRegular.3mf` 和几何截图是机械设计参考，不是强化学习运行依赖。
+保留的 [Pi_StandOffRegular.3mf](Pi_StandOffRegular.3mf) 是支架打印参考，不是强化学习运行依赖。
 
 第三方模型保留原有版权与许可说明；本项目的修改不改变其原有许可。

@@ -1,93 +1,84 @@
-# GitHub 仓库文件取舍
+# 目录结构与仓库维护
 
-检查日期：2026-12-18。规则目标是保留可运行代码、模型依赖、设计成果及必要来源说明。
-已新增根目录 `.gitignore`；它只影响 Git 收录范围，不删除本地文件。
-本次没有暂存、提交或推送文件。
+当前仓库保留 MuJoCo 训练与评估代码、仿真模型及其依赖、自绘 PCB 原理图和少量参考资料。
+文件范围由根目录 `.gitignore` 管理；忽略规则不会删除本地文件，也不会自动移除已提交的文件。
 
-## 建议提交
+## 核心文件
 
-| 文件/目录 | 理由 |
+| 路径 | 用途 |
 |---|---|
-| `rl/bittle_env.py`、`build_training_model.py`、`train.py` | 环境、训练场景生成和 PPO 训练入口 |
-| `rl/policy_io.py`、`view.py`、`visualize.py` | 策略加载、MuJoCo 回放及评估 |
-| `rl/test_bittle_env.py`、`requirements.txt`、`README.md` | 验证、依赖和使用说明 |
-| `rl/bittle_from_ros_no_head_tail.mjcf.xml` | 当前训练的源 MJCF，必须保留 |
-| `rl/assets/` | 三个 ROS 转换模型引用的 87 个 STL、来源说明和原有许可 |
-| 上游 README、LICENSE 与 `docs/THIRD_PARTY_ASSETS.md` | 记录模型来源及原有版权 |
-| `SCH_Schematic1_2026-11-25.pdf` | 作者自绘 PCB 原理图，已明确纳入提交范围，约 234 KiB |
-| 根目录 `README.md`、`.gitignore`、`docs/` | 项目入口与仓库维护说明 |
+| `rl/bittle_env.py` | Gymnasium 环境、观测、控制与奖励 |
+| `rl/build_training_model.py` | 从 ROS 转换模型生成训练场景 |
+| `rl/train.py` | PPO 训练、检查点、评估及续训 |
+| `rl/policy_io.py`、`rl/view.py`、`rl/visualize.py` | 策略加载、MuJoCo 回放与离屏评估 |
+| `rl/test_bittle_env.py`、`rl/requirements.txt`、`rl/README.md` | 测试、依赖和训练说明 |
+| `rl/bittle_from_ros_no_head_tail.mjcf.xml` | 当前训练的源模型 |
+| `rl/assets/` | 87 个 STL、资源来源说明与原有许可 |
+| `SCH_Schematic1_2026-11-25.pdf` | 作者自绘 PCB 原理图 |
+| `README.md`、`docs/`、`.gitignore` | 项目说明、来源与收录规则 |
 
-当前训练源模型使用其中 35 个 STL，合计约 12.41 MiB。
-原来引用官方目录的路径已统一改为 `rl/assets/meshes/`。
-现在可以整体忽略 `official_ros_model/`；必须提交提取后的 `rl/assets/`。
+当前训练源模型使用 `rl/assets/meshes/` 中的 35 个 STL，合计约 12.41 MiB。
+完整 MJCF 和 URDF 参考模型使用其余网格，全部 87 个 STL 合计约 37.08 MiB。
+克隆项目后保持 `rl/` 与其 `assets/` 的相对结构，即可加载当前模型；无需下载整个官方 ROS 仓库。
 
-## 有参考价值，默认保留
+## 仍保留的参考文件
 
-| 文件/目录 | 用途和限制 |
+| 路径 | 用途 |
 |---|---|
-| `rl/bittle_from_ros.urdf`、`bittle_from_ros.mjcf.xml` | 原始转换/完整模型，便于对照和重新裁剪；非当前训练入口 |
-| `rl/bittle_8dof.xml` | 旧模型参考；目前有一项不兼容模型回归测试直接读取此文件，不能只删它而不调整测试 |
-| `rl/view_ros_urdf.py` | 原始外观核对工具；现脚本依赖从 `rl/` 运行，不是 PPO 回放入口 |
-| `NonCodeFiles-master/stl/Bittle & BittleX/` 中规则放行的七个 STL | 六个供旧 MJCF 使用，另一个 `Bittle_SideShoulder.stl` 供 FreeCAD 宏使用；不是当前 ROS 模型的依赖 |
-| `freecad/bittle_mg90s_quick_assembly.FCMacro` | 机械改装/装配参考；有绝对路径及仓库外的 SG90 模型依赖，尚不能在新电脑直接完整复现 |
-| `bittle_servo_geometry.png`、`bittle_servo_section.png`、`model_topviews.png`、`rl/model_preview.png` | 几何分析与模型展示参考，可在文档中引用 |
-| 根目录 `Pi_StandOffRegular.3mf` | 支架工程/打印参考，约 7.15 MiB；与下载目录同名文件内容不同，暂不视为可删除重复项 |
+| `rl/bittle_from_ros.urdf`、`rl/bittle_from_ros.mjcf.xml` | ROS 转换及完整模型参考 |
+| `rl/bittle_8dof.xml` | 旧模型；不兼容模型的回归测试仍读取此文件 |
+| `rl/view_ros_urdf.py` | 原始外观核对工具，从 `rl/` 目录运行；不用于策略回放 |
+| `rl/model_preview.png` | 模型预览图 |
+| `Pi_StandOffRegular.3mf` | 支架打印参考，不是训练依赖 |
+| `NonCodeFiles-master/stl/` | 旧八自由度模型使用的打印网格和上游来源说明 |
 
-这些参考文件不是“完全没用”。如果未来只发布仿真最小仓库，可再统一移出旧模型及它的依赖，
-同时修改对应测试和文档；当前先保留以免破坏参考工作。
+`NonCodeFiles-master/stl/Bittle & BittleX/` 当前收录七个 STL，其中六个被旧 MJCF 引用。
+`Bittle_SideShoulder.stl` 是额外保留的肩部打印参考，当前训练和测试均不使用。
+FreeCAD 装配实验和三张根目录几何分析图已从仓库移除，不属于当前使用流程。
 
-## 默认不提交，但应保留重要训练成果的备份
+## 本地生成与忽略目录
 
-| 路径 | 原因 |
+| 路径 | 处理方式 |
 |---|---|
-| `.codegraph/`、`.vscode/` | 本地索引和编辑器配置，可重新生成 |
-| `**/__pycache__/`、`*.pyc`、测试/类型检查缓存 | 自动生成 |
-| `rl/runs/` | 训练日志、完整检查点及本机场景快照，适合本地归档；不宜每次训练都写入 Git |
-| `rl/visualization/` | 可重新导出的 PNG 序列、HTML 动画和评估数据 |
-| `rl/legacy_backup/` | 改动前脚本备份；正式版本由 Git 历史管理 |
-| `rl/bittle_8dof_ppo.zip`、`rl/gait_test*.zip` | 旧环境策略，与当前动作定义不兼容 |
-| `rl/bittle_training.xml` | 生成的训练场景，可用脚本重新构建 |
-| `freecad/1.FCMacro` | 实际大小为 0 字节，没有脚本内容 |
-| `NonCodeFiles-master/gif/`、`img/`、Nybble 模型及未引用的配件 | 下载资源库的演示媒体/其他机器人资源；当前训练、模型及宏没有引用 |
-| `official_ros_model/`、`official_ros_model.git-backup/` | 官方下载目录及移动失败可能产生的部分 Git 备份；已提取必需网格和许可，不上传 |
+| `rl/runs/` | 训练日志、策略和检查点，默认仅本地保存；重要实验需另行备份 |
+| `rl/visualization/` | 评估 PNG、HTML、轨迹和指标，可重新生成 |
+| `rl/legacy_backup/`、旧策略 zip | 历史实验文件，不上传 |
+| `rl/bittle_training.xml` | 可重新生成的场景，不上传 |
+| `__pycache__/` 等缓存 | 自动生成，不上传 |
+| `.codegraph/`、`.vscode/` | 本地工具目录，不上传 |
+| `official_ros_model/` 及 Git 备份目录 | 必需 STL 和许可已提取到 `rl/assets/`，下载目录不上传 |
+| `freecad/` | 已弃用的装配实验目录，整体忽略 |
+| 官方打印资源库中未放行的模型与媒体 | 不属于当前发布范围 |
 
-`NonCodeFiles-master/` 整体约 347.78 MiB，没有必要全部进入本项目。
-现在只放行本项目引用的七个 STL 和来源 README。
-官方下载目录中的上游 Git 元数据不属于本项目资源，也无需继续移动或删除。
+以前保存的训练场景可能仍引用本地官方目录的绝对路径。在确认快照路径之前，
+不要仅因为目录已被 Git 忽略就删除本地原始资源；新建训练环境使用的是 `rl/assets/`。
 
-## 预训练策略如何分享
+## 分享预训练策略
 
-可以把一次验证通过的策略作为 GitHub Release 附件，或者单独整理到 `pretrained/`。
-模型本身约 0.52 MiB，无需仅因文件大小引入 Git LFS。
-**不要只发 zip**，当前加载器还要求匹配的 `config.json` 和 `scene.xml`。
+仓库默认不附带策略。可以把验证通过的训练成果整理为 GitHub Release 附件，
+或单独放置到 `pretrained/`。加载器需要匹配的 `policy.zip`（或 `best/best_model.zip`）、
+`config.json` 和 `scene.xml`，不能只提供 zip。
 
-当前 `scene.xml` 使用 `D:/Bittle_robot/...` 等绝对 mesh 路径，直接分享现有训练目录，
-换电脑后会加载失败。发布前应把路径改为基于场景目录的相对路径，并验证完整加载；
-不能随意替换成新生成的不同物理参数场景。
-本次未自动复制策略或改写已有训练结果。`rl/runs/` 仍保留在本地。
+保存的 `scene.xml` 中可能包含本机绝对路径。分享前需将其改为相对于场景文件的资源路径，
+或针对目标电脑修正路径，并验证策略加载；应保留原场景的质量、控制与碰撞参数。
+源模型中的相对资源路径不会自动改写历史训练快照。
 
-## 首次上传
-
-当前顶层仓库已关联 `https://github.com/delinquents-1/bittle_dog.git`。
-下载的官方目录及其 Git 备份已整体忽略，不需要再执行 `Move-Item`，也不需要管理员权限移动该目录。
+## 提交整理后的改动
 
 在项目根目录逐行执行：
 
 ```powershell
-Set-Location D:\Bittle_robot
+git status --short
 git add .
-git diff --cached --stat
+git --no-pager diff --cached --stat
 ```
 
-清单中应有 `rl/assets/meshes/` 下的 STL、原理图 PDF 和训练代码；
-不应有 `official_ros_model/`、Git 备份目录、训练日志或动画帧。确认后执行：
+确认包含本次文档修改及预期删除记录，没有训练结果或官方下载目录后再提交：
 
 ```powershell
-git commit -m "Add Bittle simulation training and PCB schematic"
-git push -u origin main
+git commit -m "Update documentation for repository cleanup"
+git push origin main
 ```
 
-如果之前已把 `official_ros_model` 暂存为仓库引用，`.gitignore` 不会自动取消已暂存项，
-应先检查 `git ls-files --stage official_ros_model`；当前检查时顶层暂存区为空。
-
-PCB PDF 和根目录机械参考文件没有被忽略。模型网格为复制提取，原始资源仍保留在本地。
+Git 会记录已跟踪文件的删除；单纯新增忽略规则不会取消跟踪。
+不需要移动官方目录中的 `.git`。第三方资源的许可及来源见 [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md)。
