@@ -1,0 +1,178 @@
+<!--
+  Rebuilt Bittle 8-DoF model for RL training stability + clearer STL visuals.
+  - Dynamics/collision: simple primitives (stable for PPO training)
+  - Visuals: STL meshes (for shape inspection)
+-->
+<mujoco model="bittle_8dof">
+  <compiler angle="degree"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <default>
+    <geom condim="3" friction="0.8 0.4 0.4" solref="0.02 1" solimp="0.9 0.99 0.001"
+          contype="0" conaffinity="0"/>
+    <joint armature="0.01" damping="0.3"/>
+    <motor gear="1"/>
+  </default>
+
+  <asset>
+    <!-- Body meshes -->
+    <mesh name="body_cover" file="../NonCodeFiles-master/stl/Bittle &amp; BittleX/BittleCover/Bittle_Cover.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="body_front" file="../NonCodeFiles-master/stl/Bittle &amp; BittleX/Bittle_FrontPlate.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="body_bone" file="../NonCodeFiles-master/stl/Bittle &amp; BittleX/Bittle_bone/Bittle_bone.stl" scale="0.001 0.001 0.001"/>
+
+    <!-- Leg meshes: left / right mirrored on Y -->
+    <mesh name="thigh_l" file="../NonCodeFiles-master/stl/Bittle &amp; BittleX/Bittle_thigh.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="thigh_r" file="../NonCodeFiles-master/stl/Bittle &amp; BittleX/Bittle_thigh.stl" scale="0.001 -0.001 0.001"/>
+    <mesh name="shank_l" file="../NonCodeFiles-master/stl/Bittle &amp; BittleX/Bittle_shank.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="shank_r" file="../NonCodeFiles-master/stl/Bittle &amp; BittleX/Bittle_shank.stl" scale="0.001 -0.001 0.001"/>
+    <mesh name="toe_l" file="../NonCodeFiles-master/stl/Bittle &amp; BittleX/Bittle_magToe.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="toe_r" file="../NonCodeFiles-master/stl/Bittle &amp; BittleX/Bittle_magToe.stl" scale="0.001 -0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <body name="torso" pos="0 0 0.095">
+      <freejoint/>
+
+      <!-- Collision/dynamics body (kept simple and semi-transparent) -->
+      <geom name="body_geom" type="box" size="0.06 0.035 0.0125" pos="0 0 0.0125"
+            density="667" contype="1" conaffinity="1" rgba="0.20 0.35 0.50 0.22"/>
+
+      <!-- Visual body meshes -->
+      <geom name="body_cover_visual" type="mesh" mesh="body_cover"
+            pos="0 0 0.018" euler="0 90 0"
+            mass="0" contype="0" conaffinity="0" rgba="0.80 0.82 0.86 1"/>
+      <geom name="body_front_visual" type="mesh" mesh="body_front"
+            pos="0.055 0 0.011" euler="0 90 0"
+            mass="0" contype="0" conaffinity="0" rgba="0.75 0.78 0.84 1"/>
+      <geom name="body_bone_visual" type="mesh" mesh="body_bone"
+            pos="-0.01 0 0.010" euler="0 0 0"
+            mass="0" contype="0" conaffinity="0" rgba="0.65 0.68 0.72 1"/>
+
+      <site name="imu" pos="0 0 0" size="0.001"/>
+
+      <!-- FL -->
+      <body name="FL" pos="0.05 0.03 0">
+        <joint name="FL_hip" type="hinge" axis="0 1 0" range="-90 90"/>
+        <geom name="FL_thigh" type="capsule" fromto="0 0 0 0 0 -0.035" size="0.008"
+              density="545" rgba="0.25 0.35 0.70 0.18"/>
+        <geom name="FL_thigh_visual" type="mesh" mesh="thigh_l"
+              pos="0 0 -0.020" euler="0 0 0"
+              mass="0" contype="0" conaffinity="0" rgba="0.82 0.84 0.87 1"/>
+
+        <body name="FL_shin_body" pos="0 0 -0.035">
+          <joint name="FL_knee" type="hinge" axis="0 1 0" range="-160 160"/>
+          <geom name="FL_knee_servo" type="box" size="0.010 0.006 0.010" pos="0 0 0"
+                density="3375" rgba="0.15 0.15 0.20 0.22"/>
+          <geom name="FL_shin" type="capsule" fromto="0 0 0 0 0 -0.05" size="0.007"
+                density="252" rgba="0.25 0.35 0.70 0.18"/>
+          <geom name="FL_shank_visual" type="mesh" mesh="shank_l"
+                pos="0 0 -0.036" euler="0 0 0"
+                mass="0" contype="0" conaffinity="0" rgba="0.82 0.84 0.87 1"/>
+          <geom name="FL_foot" type="box" pos="0 0 -0.055" size="0.012 0.005 0.005"
+                density="200" contype="1" conaffinity="1" rgba="0.92 0.92 0.92 0.20"/>
+          <geom name="FL_toe_visual" type="mesh" mesh="toe_l"
+                pos="0 0 -0.056" euler="0 0 0"
+                mass="0" contype="0" conaffinity="0" rgba="0.78 0.80 0.84 1"/>
+        </body>
+      </body>
+
+      <!-- FR -->
+      <body name="FR" pos="0.05 -0.03 0">
+        <joint name="FR_hip" type="hinge" axis="0 1 0" range="-90 90"/>
+        <geom name="FR_thigh" type="capsule" fromto="0 0 0 0 0 -0.035" size="0.008"
+              density="545" rgba="0.25 0.35 0.70 0.18"/>
+        <geom name="FR_thigh_visual" type="mesh" mesh="thigh_r"
+              pos="0 0 -0.020" euler="0 0 0"
+              mass="0" contype="0" conaffinity="0" rgba="0.82 0.84 0.87 1"/>
+
+        <body name="FR_shin_body" pos="0 0 -0.035">
+          <joint name="FR_knee" type="hinge" axis="0 1 0" range="-160 160"/>
+          <geom name="FR_knee_servo" type="box" size="0.010 0.006 0.010" pos="0 0 0"
+                density="3375" rgba="0.15 0.15 0.20 0.22"/>
+          <geom name="FR_shin" type="capsule" fromto="0 0 0 0 0 -0.05" size="0.007"
+                density="252" rgba="0.25 0.35 0.70 0.18"/>
+          <geom name="FR_shank_visual" type="mesh" mesh="shank_r"
+                pos="0 0 -0.036" euler="0 0 0"
+                mass="0" contype="0" conaffinity="0" rgba="0.82 0.84 0.87 1"/>
+          <geom name="FR_foot" type="box" pos="0 0 -0.055" size="0.012 0.005 0.005"
+                density="200" contype="1" conaffinity="1" rgba="0.92 0.92 0.92 0.20"/>
+          <geom name="FR_toe_visual" type="mesh" mesh="toe_r"
+                pos="0 0 -0.056" euler="0 0 0"
+                mass="0" contype="0" conaffinity="0" rgba="0.78 0.80 0.84 1"/>
+        </body>
+      </body>
+
+      <!-- RL -->
+      <body name="RL" pos="-0.05 0.03 0">
+        <joint name="RL_hip" type="hinge" axis="0 1 0" range="-90 90"/>
+        <geom name="RL_thigh" type="capsule" fromto="0 0 0 0 0 -0.035" size="0.008"
+              density="545" rgba="0.70 0.35 0.25 0.18"/>
+        <geom name="RL_thigh_visual" type="mesh" mesh="thigh_l"
+              pos="0 0 -0.020" euler="0 0 0"
+              mass="0" contype="0" conaffinity="0" rgba="0.82 0.84 0.87 1"/>
+
+        <body name="RL_shin_body" pos="0 0 -0.035">
+          <joint name="RL_knee" type="hinge" axis="0 1 0" range="-160 160"/>
+          <geom name="RL_knee_servo" type="box" size="0.010 0.006 0.010" pos="0 0 0"
+                density="3375" rgba="0.15 0.15 0.20 0.22"/>
+          <geom name="RL_shin" type="capsule" fromto="0 0 0 0 0 -0.05" size="0.007"
+                density="252" rgba="0.70 0.35 0.25 0.18"/>
+          <geom name="RL_shank_visual" type="mesh" mesh="shank_l"
+                pos="0 0 -0.036" euler="0 0 0"
+                mass="0" contype="0" conaffinity="0" rgba="0.82 0.84 0.87 1"/>
+          <geom name="RL_foot" type="box" pos="0 0 -0.055" size="0.012 0.005 0.005"
+                density="200" contype="1" conaffinity="1" rgba="0.92 0.92 0.92 0.20"/>
+          <geom name="RL_toe_visual" type="mesh" mesh="toe_l"
+                pos="0 0 -0.056" euler="0 0 0"
+                mass="0" contype="0" conaffinity="0" rgba="0.78 0.80 0.84 1"/>
+        </body>
+      </body>
+
+      <!-- RR -->
+      <body name="RR" pos="-0.05 -0.03 0">
+        <joint name="RR_hip" type="hinge" axis="0 1 0" range="-90 90"/>
+        <geom name="RR_thigh" type="capsule" fromto="0 0 0 0 0 -0.035" size="0.008"
+              density="545" rgba="0.70 0.35 0.25 0.18"/>
+        <geom name="RR_thigh_visual" type="mesh" mesh="thigh_r"
+              pos="0 0 -0.020" euler="0 0 0"
+              mass="0" contype="0" conaffinity="0" rgba="0.82 0.84 0.87 1"/>
+
+        <body name="RR_shin_body" pos="0 0 -0.035">
+          <joint name="RR_knee" type="hinge" axis="0 1 0" range="-160 160"/>
+          <geom name="RR_knee_servo" type="box" size="0.010 0.006 0.010" pos="0 0 0"
+                density="3375" rgba="0.15 0.15 0.20 0.22"/>
+          <geom name="RR_shin" type="capsule" fromto="0 0 0 0 0 -0.05" size="0.007"
+                density="252" rgba="0.70 0.35 0.25 0.18"/>
+          <geom name="RR_shank_visual" type="mesh" mesh="shank_r"
+                pos="0 0 -0.036" euler="0 0 0"
+                mass="0" contype="0" conaffinity="0" rgba="0.82 0.84 0.87 1"/>
+          <geom name="RR_foot" type="box" pos="0 0 -0.055" size="0.012 0.005 0.005"
+                density="200" contype="1" conaffinity="1" rgba="0.92 0.92 0.92 0.20"/>
+          <geom name="RR_toe_visual" type="mesh" mesh="toe_r"
+                pos="0 0 -0.056" euler="0 0 0"
+                mass="0" contype="0" conaffinity="0" rgba="0.78 0.80 0.84 1"/>
+        </body>
+      </body>
+    </body>
+
+    <geom name="floor" type="plane" size="2 2 0.1" contype="1" conaffinity="1" rgba="0.85 0.85 0.85 1"/>
+    <camera name="preview" mode="targetbody" target="torso" pos="0.30 -0.28 0.22" fovy="40"/>
+  </worldbody>
+
+  <actuator>
+    <motor name="FL_hip_m"  joint="FL_hip"/>
+    <motor name="FL_knee_m" joint="FL_knee"/>
+    <motor name="FR_hip_m"  joint="FR_hip"/>
+    <motor name="FR_knee_m" joint="FR_knee"/>
+    <motor name="RL_hip_m"  joint="RL_hip"/>
+    <motor name="RL_knee_m" joint="RL_knee"/>
+    <motor name="RR_hip_m"  joint="RR_hip"/>
+    <motor name="RR_knee_m" joint="RR_knee"/>
+  </actuator>
+
+  <sensor>
+    <gyro name="gyro" site="imu"/>
+    <accelerometer name="accel" site="imu"/>
+    <framelinvel name="linvel" objtype="body" objname="torso"/>
+  </sensor>
+</mujoco>

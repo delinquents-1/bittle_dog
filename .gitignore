@@ -1,0 +1,54 @@
+# Local tools and Python caches
+/.codegraph/
+/.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
+
+# Reproducible training output and obsolete policy files
+/rl/runs/
+/rl/visualization/
+/rl/legacy_backup/
+/rl/bittle_training.xml
+/rl/bittle_8dof_ppo.zip
+/rl/gait_test*.zip
+
+# Empty scratch macro
+/freecad/1.FCMacro
+
+# Required meshes and licenses are copied into rl/assets/.
+# Leave the downloaded upstream checkout and any partial Git backup local.
+/official_ros_model/
+/official_ros_model.git-backup/
+
+# The downloaded Petoi asset collection includes other robots, videos, GIFs
+# and unused accessories. Keep the seven meshes referenced by our old model
+# or FreeCAD macro, plus the original asset README.
+/NonCodeFiles-master/*
+!/NonCodeFiles-master/stl/
+/NonCodeFiles-master/stl/*
+!/NonCodeFiles-master/stl/README.md
+!/NonCodeFiles-master/stl/Bittle & BittleX/
+/NonCodeFiles-master/stl/Bittle & BittleX/*
+!/NonCodeFiles-master/stl/Bittle & BittleX/Bittle_thigh.stl
+!/NonCodeFiles-master/stl/Bittle & BittleX/Bittle_shank.stl
+!/NonCodeFiles-master/stl/Bittle & BittleX/Bittle_magToe.stl
+!/NonCodeFiles-master/stl/Bittle & BittleX/Bittle_FrontPlate.stl
+!/NonCodeFiles-master/stl/Bittle & BittleX/Bittle_SideShoulder.stl
+!/NonCodeFiles-master/stl/Bittle & BittleX/Bittle_bone/
+/NonCodeFiles-master/stl/Bittle & BittleX/Bittle_bone/*
+!/NonCodeFiles-master/stl/Bittle & BittleX/Bittle_bone/Bittle_bone.stl
+!/NonCodeFiles-master/stl/Bittle & BittleX/BittleCover/
+/NonCodeFiles-master/stl/Bittle & BittleX/BittleCover/*
+!/NonCodeFiles-master/stl/Bittle & BittleX/BittleCover/Bittle_Cover.stl
+
+# The PCB schematic PDF, design images and root 3MF are intentionally retained.

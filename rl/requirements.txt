@@ -1,0 +1,7 @@
+# Validated on Python 3.11. CPU PyTorch is sufficient for this small PPO policy.
+mujoco>=3.2,<4
+gymnasium>=1.0,<2
+stable-baselines3>=2.4,<3
+torch>=2.3,<3
+numpy>=1.24,<3
+# Optional: tensorboard (for train.py --tensorboard)
