@@ -1,0 +1,9 @@
+policy_index,joint,ros_joint,connector,gpio,reported_increasing_pulse_direction,reference_pulse_us,reference_joint_angle_rad,pulse_per_rad_signed,min_verified_pulse_us,max_verified_pulse_us,calibration_status
+0,FL_hip,shlfs_joint,H7,19,CCW_viewpoint_to_confirm,1500,,,,,pending
+1,FL_knee,shlft_joint,H8,27,CCW_viewpoint_to_confirm,1500,,,,,pending
+2,FR_hip,shrfs_joint,H3,14,CCW_viewpoint_to_confirm,1500,,,,,pending
+3,FR_knee,shrft_joint,H6,26,CCW_viewpoint_to_confirm,1500,,,,,pending
+4,RL_hip,shlrs_joint,H1,13,CCW_viewpoint_to_confirm,1500,,,,,pending
+5,RL_knee,shlrt_joint,H5,18,CCW_viewpoint_to_confirm,1500,,,,,pending
+6,RR_hip,shrrs_joint,H4,25,CCW_viewpoint_to_confirm,1500,,,,,pending
+7,RR_knee,shrrt_joint,H2,23,CCW_viewpoint_to_confirm,1500,,,,,pending

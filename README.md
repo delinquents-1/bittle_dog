@@ -3,6 +3,8 @@
 项目包含 Bittle 机器狗的 MuJoCo 模型、PPO 平地直行训练代码和自绘 PCB 原理图。
 
 - [训练、回放和评估说明](rl/README.md)
+- [ESP32、SG90S 与 IMU 首次调试](firmware/README.md)
+- [串口调试上位机：关节选择与滑块控制](desktop/README.md)
 - [PCB 原理图：SCH_Schematic1_2026-11-25.pdf](SCH_Schematic1_2026-11-25.pdf)
 - [目录结构与仓库维护说明](docs/REPOSITORY_CONTENTS.md)
 - [第三方模型来源](docs/THIRD_PARTY_ASSETS.md)
@@ -35,6 +37,8 @@ python rl/view.py rl/runs/你的运行目录/best/best_model.zip
 ```text
 rl/                         仿真模型、训练、回放、评估及测试
   assets/                   官方模型提取的 STL、来源与许可
+firmware/                   ESP32 单舵机、串口和 MPU6050/MPU6500 测试固件
+desktop/                    串口调试上位机、滑块控制与校准点导出
 docs/                       仓库维护与第三方资源说明
 NonCodeFiles-master/stl/     旧模型使用的打印资源及来源说明
 SCH_Schematic1_2026-11-25.pdf 自绘 PCB 原理图
