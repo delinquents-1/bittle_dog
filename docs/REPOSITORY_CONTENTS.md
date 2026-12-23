@@ -14,8 +14,8 @@
 | `rl/test_bittle_env.py`、`rl/requirements.txt`、`rl/README.md` | 测试、依赖和训练说明 |
 | `rl/bittle_from_ros_no_head_tail.mjcf.xml` | 当前训练的源模型 |
 | `rl/assets/` | 87 个 STL、资源来源说明与原有许可 |
-| `firmware/` | ESP32 下载验证、单个 SG90S 与 MPU6050/MPU6500 测试固件、使用说明及主机逻辑测试 |
-| `desktop/` | 舵机串口调试上位机、协议测试、校准点导出与使用说明 |
+| `firmware/` | ESP32 单路/八路独立舵机调试、IMU、OLED/电池监测、WiFi AP 网页与姿态控制、离线测试 |
+| `desktop/` | 八路独立串口调试上位机、协议测试、校准点导出与使用说明 |
 | `SCH_Schematic1_2026-11-25.pdf` | 作者自绘 PCB 原理图 |
 | `README.md`、`docs/`、`.gitignore` | 项目说明、来源与收录规则 |
 

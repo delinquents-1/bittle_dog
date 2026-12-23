@@ -16,6 +16,9 @@ void serialCommand(const char *value) {
 
 int main() {
   setup();
+  assert(stand.active() && stand.persistent && pwmAttachCount==8);
+  command("stop"); // Legacy single-servo tests start only after explicit all-stop.
+  pwmAttachCount=pwmDetachCount=0;
   assert(activeServo == -1 && pwmAttachCount == 0);
   assert(imuAddress == 0x68);
   assert(imuWhoAmI == 0x68 && Wire.registerWrites[0x1D] == 0);
@@ -194,5 +197,5 @@ int main() {
   fakeAttachSuccess = false;
   command("arm 1 1500");
   assert(activeServo == -1);
-  puts("PASS: boot PWM off; IMU; command validation; pulse limits; line endings; timeout; sweep endpoints/steps/duration/stop; millis wrap; overflow; I2C failure");
+  puts("PASS: boot standing then explicit stop; IMU; command validation; pulse limits; line endings; timeout; sweep endpoints/steps/duration/stop; millis wrap; overflow; I2C failure");
 }

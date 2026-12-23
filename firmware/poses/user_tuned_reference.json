@@ -24,7 +24,7 @@
       "gpio": 27,
       "policy_index": 1,
       "ros_joint": "shlft_joint",
-      "pulse_us": 2000,
+      "pulse_us": 1800,
       "recorded_at": "2026-12-19T20:54:30+08:00",
       "measured_angle_deg": null,
       "note": ""
@@ -46,7 +46,7 @@
       "gpio": 26,
       "policy_index": 3,
       "ros_joint": "shrft_joint",
-      "pulse_us": 800,
+      "pulse_us": 840,
       "recorded_at": "2026-12-19T20:59:36+08:00",
       "measured_angle_deg": null,
       "note": ""
@@ -68,7 +68,7 @@
       "gpio": 18,
       "policy_index": 5,
       "ros_joint": "shlrt_joint",
-      "pulse_us": 1540,
+      "pulse_us": 1550,
       "recorded_at": "2026-12-19T22:01:11+08:00",
       "measured_angle_deg": null,
       "note": ""
@@ -90,7 +90,7 @@
       "gpio": 23,
       "policy_index": 7,
       "ros_joint": "shrrt_joint",
-      "pulse_us": 1300,
+      "pulse_us": 500,
       "recorded_at": "2026-12-19T21:55:44+08:00",
       "measured_angle_deg": null,
       "note": ""

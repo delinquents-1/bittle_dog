@@ -1,9 +1,9 @@
 ﻿time,mode,connector,joint,gpio,commanded_pulse_us,measured_angle_deg,note
 2026-12-19T20:52:34+08:00,hardware,H7,FL_hip,19,1540,,
-2026-12-19T20:54:30+08:00,hardware,H8,FL_knee,27,2000,,
+2026-12-19T20:54:30+08:00,hardware,H8,FL_knee,27,1800,,
 2026-12-19T20:58:07+08:00,hardware,H3,FR_hip,14,1400,,
-2026-12-19T20:59:36+08:00,hardware,H6,FR_knee,26,800,,
+2026-12-19T20:59:36+08:00,hardware,H6,FR_knee,26,840,,
 2026-12-19T21:51:27+08:00,hardware,H4,RR_hip,25,970,,
-2026-12-19T21:55:44+08:00,hardware,H2,RR_knee,23,1300,,
+2026-12-19T21:55:44+08:00,hardware,H2,RR_knee,23,500,,
 2026-12-19T22:00:11+08:00,hardware,H1,RL_hip,13,2060,,
-2026-12-19T22:01:11+08:00,hardware,H5,RL_knee,18,1540,,
+2026-12-19T22:01:11+08:00,hardware,H5,RL_knee,18,1550,,

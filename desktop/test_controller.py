@@ -191,6 +191,16 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(self.sent[-1], "stop")
         self.assertIsNone(self.c.active)
 
+    def test_oled_battery_notifications_do_not_change_servo_state(self):
+        self.arm()
+        sent_before=len(self.sent)
+        for line in ["OLED ready 0x3C; SSD1306 128x64",
+                     "BAT,voltage=6.900,adc_mv=2300.0,raw=2850,gain=1.000000,state=CHARGE SOON",
+                     "OLED transfer failed; display disabled, use oled-init to retry"]:
+            self.c.handle_line(line)
+        self.assertEqual(self.c.active,1)
+        self.assertEqual(len(self.sent),sent_before)
+
     def test_firmware_timeout_and_unexpected_active_servo(self):
         self.arm()
         self.c.handle_line("PWM timeout: disabled H1; idle_ms=30000")
